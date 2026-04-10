@@ -1,15 +1,15 @@
-import React, {ReactNode} from 'react';
-import styled, { ThemeProvider, css } from 'styled-components';
+import React, { ReactNode } from 'react'
+import styled, { ThemeProvider, css } from 'styled-components'
 
 interface MagicButtonProps {
-  type: string,
+  type: string
   children: ReactNode
 }
 
 const Button = styled.a`
-	${({ theme }) => css`
-		font-size: ${theme.maxWidth};
-	`}
+  ${({ theme }) => css`
+    font-size: ${theme.maxWidth};
+  `}
   display: inline-block;
   border-radius: 3px;
   padding: 1rem 2rem;
@@ -18,18 +18,20 @@ const Button = styled.a`
   border: 2px solid red;
 
   &:hover {
-      opacity: 0.8;
+    opacity: 0.8;
   }
 `
 
 const theme = {
-	maxWidth: '50px',
+  maxWidth: '50px'
 }
 
-const MagicButton = ({children, type}: MagicButtonProps) => {
+const MagicButton = ({ children, type }: MagicButtonProps) => {
   return (
     <ThemeProvider theme={theme}>
-      <Button href="/my-page" type={type}>{children} - test</Button>
+      <Button href='/my-page' type={type}>
+        {children} - test
+      </Button>
     </ThemeProvider>
   )
 }
