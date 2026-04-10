@@ -1,7 +1,7 @@
 {
   "name": "@leptest/rcl",
   "version": "3.0.0",
-  "description": "",
+  "description": "A small React component library",
   "author": "Daniel Chapman",
   "license": "UNLICENSED",
   "repository": {
@@ -12,12 +12,22 @@
     "url": "https://github.com/leptest/react-component-library/issues"
   },
   "homepage": "https://github.com/leptest/react-component-library#readme",
-  "main": "src/index.tsx",
+  "source": "src/index.tsx",
+  "main": "dist/index.js",
+  "module": "dist/index.modern.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.modern.js",
+      "require": "./dist/index.js"
+    }
+  },
   "engines": {
-    "node": ">=10"
+    "node": ">=18"
   },
   "files": [
-    "./src/**/*"
+    "dist"
   ],
   "scripts": {
     "build": "microbundle-crl --no-compress --format modern,cjs",
@@ -51,6 +61,7 @@
     "eslint-config-standard": "17.1.0",
     "eslint-config-standard-react": "13.0.0",
     "eslint-plugin-import": "2.29.0",
+    "eslint-plugin-n": "^16",
     "eslint-plugin-node": "11.1.0",
     "eslint-plugin-prettier": "5.0.1",
     "eslint-plugin-promise": "6.1.1",
