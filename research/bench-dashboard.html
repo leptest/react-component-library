@@ -1,0 +1,184 @@
+<title>Component Bench — a11y &amp; perf dashboard</title>
+<style>
+:root{--bg:#eef0f3;--surface:#fff;--surface-2:#f5f6f9;--surface-3:#e9edf2;--fg:#161b22;--fg-muted:#59616d;--fg-subtle:#8a92a0;
+ --border:#e0e4ea;--border-strong:#ccd3dc;--accent:#a4610f;--accent-2:#c07d1e;--accent-weak:rgba(164,97,15,.1);
+ --ok:#3c8a57;--warn:#b57e1f;--bad:#bd4d3d;
+ --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+ --shadow:0 1px 2px rgba(20,26,34,.05),0 10px 26px -14px rgba(20,26,34,.16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1117;--surface:#161b22;--surface-2:#1c2330;--surface-3:#232c3a;--fg:#e7ebf1;--fg-muted:#9aa4b2;--fg-subtle:#69727f;--border:#252d38;--border-strong:#3a4552;--accent:#e0a53c;--accent-2:#eab54e;--accent-weak:rgba(224,165,60,.13);--ok:#5cb37a;--warn:#d9a441;--bad:#e0705c;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 30px -16px rgba(0,0,0,.6)}}
+:root[data-theme="dark"]{--bg:#0d1117;--surface:#161b22;--surface-2:#1c2330;--surface-3:#232c3a;--fg:#e7ebf1;--fg-muted:#9aa4b2;--fg-subtle:#69727f;--border:#252d38;--border-strong:#3a4552;--accent:#e0a53c;--accent-2:#eab54e;--accent-weak:rgba(224,165,60,.13);--ok:#5cb37a;--warn:#d9a441;--bad:#e0705c;--shadow:0 1px 2px rgba(0,0,0,.3),0 14px 30px -16px rgba(0,0,0,.6)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 70px}
+h1,h2,h3{margin:0;letter-spacing:-.01em;text-wrap:balance}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+header.top{border:1px solid var(--border);background:linear-gradient(180deg,var(--surface),var(--surface-2));border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);position:relative}
+header.top h1{font-size:clamp(22px,3.3vw,31px);margin:9px 0 8px}
+header.top p{color:var(--fg-muted);max-width:78ch;font-size:14.5px}
+.themebtn{position:absolute;top:18px;right:18px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--fg-muted);background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:7px 12px;cursor:pointer}
+.tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tool{font-family:var(--mono);font-size:11px;padding:5px 10px;border-radius:20px;background:var(--surface);border:1px solid var(--border);color:var(--fg-muted)}
+.tool b{color:var(--fg)}
+h2.sec{font-size:13px;font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--fg-subtle);margin:30px 0 12px;font-weight:600}
+.scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow)}
+table.sc{border-collapse:collapse;width:100%;min-width:860px;font-size:13.5px}
+table.sc th{position:sticky;top:0;background:var(--surface-2);text-align:left;font-family:var(--mono);font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--fg-subtle);padding:11px 12px;border-bottom:1px solid var(--border);cursor:pointer;white-space:nowrap}
+table.sc th .h{opacity:.6;font-size:9px;font-weight:400;text-transform:none;letter-spacing:0}
+table.sc td{padding:10px 12px;border-bottom:1px solid var(--border);white-space:nowrap;vertical-align:middle}
+table.sc tr:last-child td{border-bottom:none}
+table.sc tbody tr:hover{background:var(--surface-2)}
+.lib{font-weight:700}.lib .a{display:block;font-family:var(--mono);font-size:10.5px;color:var(--fg-subtle);font-weight:400}
+.barcell{display:flex;align-items:center;gap:8px}
+.bar{height:7px;border-radius:4px;background:var(--surface-3);overflow:hidden;min-width:44px;flex:1;max-width:110px}
+.bar i{display:block;height:100%;border-radius:4px}
+.num{font-family:var(--mono);font-size:11.5px;color:var(--fg-muted);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.v-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:12px;font-weight:600}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+.dot.g{background:var(--ok)}.dot.r{background:var(--bad)}.dot.w{background:var(--warn)}
+/* per-lib detail */
+.libcard{border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.libcard>.hd{display:flex;align-items:baseline;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);background:var(--surface-2)}
+.libcard>.hd h3{font-size:17px}.libcard>.hd .arch{font-family:var(--mono);font-size:11.5px;color:var(--fg-subtle)}
+.libcard>.hd .sum{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--fg-muted)}
+.srow{display:grid;grid-template-columns:130px 92px 1fr 120px;gap:14px;align-items:center;padding:11px 18px;border-bottom:1px solid var(--border)}
+.srow:last-child{border-bottom:none}
+.srow .name{font-weight:600;font-size:13.5px}
+.srow .axe{font-family:var(--mono);font-size:11px;color:var(--fg-muted);display:flex;flex-direction:column;gap:3px}
+.srow .axe .ln{display:flex;align-items:center;gap:6px}
+.checks{display:flex;flex-wrap:wrap;gap:5px}
+.chk{font-family:var(--mono);font-size:10.5px;padding:2px 7px;border-radius:5px;border:1px solid var(--border)}
+.chk.p{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface));border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.chk.f{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--surface));border-color:color-mix(in srgb,var(--bad) 30%,transparent)}
+.srow .perf{font-family:var(--mono);font-size:10.5px;color:var(--fg-subtle);text-align:right}
+.rule{color:var(--bad);font-weight:600}
+.note{margin-top:26px;border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:10px;background:var(--surface);padding:15px 18px;font-size:13px;color:var(--fg-muted)}
+.note b{color:var(--fg)}
+.note ul{margin:8px 0 0;padding-left:18px}.note li{margin:3px 0}
+footer{margin-top:24px;text-align:center;font-family:var(--mono);font-size:11.5px;color:var(--fg-subtle);line-height:1.8}
+@media(max-width:720px){.srow{grid-template-columns:1fr;gap:8px}}
+</style>
+<div class="wrap">
+<header class="top">
+  <button class="themebtn" id="themeBtn">Theme</button>
+  <span class="eyebrow">Automated a11y &amp; perf audit · component-bench</span>
+  <h1>Component Bench — Deep Tooling Dashboard</h1>
+  <p><b id="hn">11</b> apps — nine component libraries plus two baselines (<em>hand-rolled React</em>, no library, and <em>native HTML</em>, no framework) — each rendering the same 6 scenarios, audited by one pipeline. Accessibility from <b>three engines</b> — axe (closed <em>and</em> opened overlays), IBM equal-access, and Lighthouse — plus scripted keyboard/focus/ARIA assertions. Performance from Lighthouse (perf + Core Web Vitals) and Chrome DevTools Protocol; per-component bundle from a real esbuild tree-shake; and a <b>Next.js RSC hydration</b> subset. The baselines are the control: they bracket every library.</p>
+  <div class="tools" id="tools"></div>
+</header>
+
+<h2 class="sec">Scorecard <span style="text-transform:none;letter-spacing:0;color:var(--fg-subtle)">— click a column to sort</span></h2>
+<div class="scroll"><table class="sc" id="sc"></table></div>
+
+<div id="hydration"></div>
+
+<h2 class="sec">Per-library × per-scenario detail</h2>
+<div id="detail"></div>
+
+<div class="note" id="limits"></div>
+<footer>component-bench · point-in-time, Aug 2026 · Vite CSR · synthetic (lab) measurements, not field data.</footer>
+</div>
+<script>
+const DATA={"scorecard":[{"lib":"baseline-react","axeClosed":0,"axeOpen":0,"eaViol":8,"lhA11y":100,"lhPerf":100,"seriousPlus":0,"behaviour":"17/17 (100%)","behaviourPct":100,"buttonGzKB":null,"ksJsGzKB":47.2,"ksCssGzKB":0.8,"lcpMs":1200,"tbtMs":0,"heapMB":7.8,"interactMs":1.8,"mountMs":28.2},{"lib":"radix","axeClosed":0,"axeOpen":0,"eaViol":6,"lhA11y":100,"lhPerf":100,"seriousPlus":0,"behaviour":"17/17 (100%)","behaviourPct":100,"buttonGzKB":null,"ksJsGzKB":84.3,"ksCssGzKB":1,"lcpMs":1500,"tbtMs":2,"heapMB":8.8,"interactMs":5,"mountMs":31.8},{"lib":"ark","axeClosed":0,"axeOpen":0,"eaViol":8,"lhA11y":100,"lhPerf":100,"seriousPlus":0,"behaviour":"15/16 (94%)","behaviourPct":94,"buttonGzKB":null,"ksJsGzKB":100.8,"ksCssGzKB":1,"lcpMs":1410,"tbtMs":0,"heapMB":9.5,"interactMs":5.1,"mountMs":34.7},{"lib":"react-aria","axeClosed":0,"axeOpen":0,"eaViol":6,"lhA11y":100,"lhPerf":100,"seriousPlus":0,"behaviour":"16/17 (94%)","behaviourPct":94,"buttonGzKB":12.7,"ksJsGzKB":110.8,"ksCssGzKB":0.8,"lcpMs":1500,"tbtMs":7,"heapMB":9.2,"interactMs":8.2,"mountMs":42.5},{"lib":"chakra","axeClosed":0,"axeOpen":1,"eaViol":7,"lhA11y":100,"lhPerf":99,"seriousPlus":0,"behaviour":"16/17 (94%)","behaviourPct":94,"buttonGzKB":13.2,"ksJsGzKB":163.8,"ksCssGzKB":0,"lcpMs":1710,"tbtMs":71,"heapMB":12.4,"interactMs":7.8,"mountMs":81.7},{"lib":"mantine","axeClosed":3,"axeOpen":3,"eaViol":8,"lhA11y":96,"lhPerf":99,"seriousPlus":3,"behaviour":"16/17 (94%)","behaviourPct":94,"buttonGzKB":11.8,"ksJsGzKB":101.2,"ksCssGzKB":28.6,"lcpMs":1739,"tbtMs":7,"heapMB":9.8,"interactMs":5.3,"mountMs":37.5},{"lib":"shadcn","axeClosed":0,"axeOpen":0,"eaViol":7,"lhA11y":100,"lhPerf":100,"seriousPlus":0,"behaviour":"15/17 (88%)","behaviourPct":88,"buttonGzKB":null,"ksJsGzKB":96.9,"ksCssGzKB":5.9,"lcpMs":1523,"tbtMs":0,"heapMB":9.5,"interactMs":5.9,"mountMs":38.5},{"lib":"mui","axeClosed":0,"axeOpen":1,"eaViol":6,"lhA11y":100,"lhPerf":100,"seriousPlus":0,"behaviour":"15/17 (88%)","behaviourPct":88,"buttonGzKB":34.3,"ksJsGzKB":114.1,"ksCssGzKB":0,"lcpMs":1377,"tbtMs":3,"heapMB":9.3,"interactMs":7.6,"mountMs":47.5},{"lib":"ant","axeClosed":3,"axeOpen":1,"eaViol":12,"lhA11y":96,"lhPerf":98,"seriousPlus":3,"behaviour":"14/16 (88%)","behaviourPct":88,"buttonGzKB":45.5,"ksJsGzKB":202.2,"ksCssGzKB":0,"lcpMs":1860,"tbtMs":101,"heapMB":10.1,"interactMs":7.8,"mountMs":58.2},{"lib":"native-html","axeClosed":0,"axeOpen":0,"eaViol":6,"lhA11y":100,"lhPerf":100,"seriousPlus":0,"behaviour":"14/17 (82%)","behaviourPct":82,"buttonGzKB":null,"ksJsGzKB":2.3,"ksCssGzKB":0.9,"lcpMs":964,"tbtMs":0,"heapMB":7.5,"interactMs":0.3,"mountMs":23.2},{"lib":"heroui","axeClosed":2,"axeOpen":1,"eaViol":6,"lhA11y":96,"lhPerf":98,"seriousPlus":2,"behaviour":"13/17 (76%)","behaviourPct":76,"buttonGzKB":80.7,"ksJsGzKB":198.1,"ksCssGzKB":28.6,"lcpMs":2010,"tbtMs":41,"heapMB":10.1,"interactMs":10.8,"mountMs":64.3}],"arch":{"mantine":"CSS Modules · zero-runtime","mui":"Emotion · runtime CSS-in-JS","react-aria":"Headless · BYO styles","radix":"Headless primitives · BYO styles","ark":"Headless · Zag machines","chakra":"Emotion runtime · recipes","heroui":"Tailwind · React Aria","ant":"cssinjs runtime · rc-*","shadcn":"Tailwind · copy-in (Radix/Base)","baseline-react":"No library · hand-rolled React","native-html":"No framework · native HTML"},"scenarios":[{"id":"button","title":"Button"},{"id":"dialog","title":"Dialog / Modal"},{"id":"select","title":"Select"},{"id":"menu","title":"Menu"},{"id":"tabs","title":"Tabs"},{"id":"checkbox","title":"Checkbox & Switch"}],"detail":{"baseline-react":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0.4,"heapMB":7.34,"nodes":68,"mountMs":26},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":true},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":true}],"interactMs":3.1,"heapMB":7.29,"nodes":67,"mountMs":21},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":2.8,"heapMB":8.1,"nodes":74,"mountMs":36},"menu":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":2.5,"heapMB":7.52,"nodes":69,"mountMs":27},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":1.7,"heapMB":7.87,"nodes":98,"mountMs":32},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":8.72,"nodes":79,"mountMs":27}},"radix":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0.4,"heapMB":7.44,"nodes":66,"mountMs":38},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":true},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":true}],"interactMs":7.2,"heapMB":7.89,"nodes":70,"mountMs":31},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":11.2,"heapMB":9.09,"nodes":108,"mountMs":32},"menu":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":9.8,"heapMB":8.55,"nodes":71,"mountMs":30},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":1.4,"heapMB":9.17,"nodes":138,"mountMs":30},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":10.46,"nodes":98,"mountMs":30}},"ark":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0.4,"heapMB":7.74,"nodes":67,"mountMs":33},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":true},{"name":"interaction-error","pass":false}],"interactMs":8.9,"heapMB":10.53,"nodes":121,"mountMs":35},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":9.9,"heapMB":9.14,"nodes":207,"mountMs":32},"menu":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":9.8,"heapMB":9.24,"nodes":125,"mountMs":33},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":1.8,"heapMB":10.8,"nodes":157,"mountMs":35},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":9.53,"nodes":135,"mountMs":40}},"react-aria":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":1.5,"heapMB":9.45,"nodes":91,"mountMs":46},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":false},{"name":"focus-moves-in","pass":true},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":true}],"interactMs":10,"heapMB":7.97,"nodes":75,"mountMs":39},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":17.4,"heapMB":8.49,"nodes":145,"mountMs":44},"menu":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":16,"heapMB":8.66,"nodes":76,"mountMs":43},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":4.3,"heapMB":10.73,"nodes":124,"mountMs":46},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":10.04,"nodes":99,"mountMs":37}},"chakra":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0.4,"heapMB":11.3,"nodes":73,"mountMs":71},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":true},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":true}],"interactMs":16.4,"heapMB":13.05,"nodes":82,"mountMs":90},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":12.5,"heapMB":12.23,"nodes":284,"mountMs":85},"menu":{"axe":0,"axeRules":[],"axeOpen":1,"axeOpenRules":["color-contrast"],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":15.5,"heapMB":13.78,"nodes":83,"mountMs":78},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":1.9,"heapMB":11.95,"nodes":173,"mountMs":84},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":false}],"interactMs":0,"heapMB":12.13,"nodes":147,"mountMs":82}},"mantine":{"button":{"axe":1,"axeRules":["color-contrast"],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0.1,"heapMB":9.11,"nodes":103,"mountMs":40},"dialog":{"axe":1,"axeRules":["color-contrast"],"axeOpen":1,"axeOpenRules":["button-name"],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":true},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":true}],"interactMs":10.9,"heapMB":8.83,"nodes":85,"mountMs":31},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":false}],"interactMs":8.7,"heapMB":10.64,"nodes":189,"mountMs":52},"menu":{"axe":1,"axeRules":["color-contrast"],"axeOpen":2,"axeOpenRules":["aria-required-children","color-contrast"],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":10.6,"heapMB":9.14,"nodes":85,"mountMs":33},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":1.5,"heapMB":11.37,"nodes":144,"mountMs":36},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":9.48,"nodes":129,"mountMs":33}},"shadcn":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0.4,"heapMB":8.39,"nodes":82,"mountMs":42},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":false},{"name":"focus-moves-in","pass":true},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":false}],"interactMs":8.4,"heapMB":8.79,"nodes":73,"mountMs":39},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":13.6,"heapMB":9.93,"nodes":127,"mountMs":40},"menu":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":11.6,"heapMB":8.84,"nodes":74,"mountMs":42},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":1.5,"heapMB":11.54,"nodes":150,"mountMs":37},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":9.61,"nodes":117,"mountMs":31}},"mui":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":3.2,"heapMB":8.58,"nodes":82,"mountMs":48},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":false},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":true}],"interactMs":13.1,"heapMB":8.92,"nodes":71,"mountMs":42},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":13.1,"heapMB":9.02,"nodes":110,"mountMs":45},"menu":{"axe":0,"axeRules":[],"axeOpen":1,"axeOpenRules":["color-contrast"],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":13.1,"heapMB":9.18,"nodes":72,"mountMs":46},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":3.2,"heapMB":9.3,"nodes":101,"mountMs":53},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":false}],"interactMs":0,"heapMB":10.77,"nodes":104,"mountMs":51}},"ant":{"button":{"axe":1,"axeRules":["color-contrast"],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0.5,"heapMB":9.54,"nodes":101,"mountMs":60},"dialog":{"axe":1,"axeRules":["color-contrast"],"axeOpen":1,"axeOpenRules":["color-contrast"],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":false},{"name":"interaction-error","pass":false}],"interactMs":10.8,"heapMB":10.89,"nodes":127,"mountMs":56},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":true}],"interactMs":16.7,"heapMB":9.46,"nodes":194,"mountMs":54},"menu":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":15.9,"heapMB":9.88,"nodes":168,"mountMs":60},"tabs":{"axe":1,"axeRules":["color-contrast"],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":2.6,"heapMB":12.01,"nodes":197,"mountMs":58},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":8.98,"nodes":124,"mountMs":61}},"native-html":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":0,"heapMB":6.96,"nodes":66,"mountMs":21},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":false},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":true}],"interactMs":0.7,"heapMB":7.13,"nodes":81,"mountMs":23},"select":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":true},{"name":"role-option","pass":true},{"name":"aria-expanded","pass":false}],"interactMs":0.3,"heapMB":7.7,"nodes":106,"mountMs":20},"menu":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":false}],"interactMs":0.7,"heapMB":7.46,"nodes":92,"mountMs":27},"tabs":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":0.3,"heapMB":7.47,"nodes":117,"mountMs":22},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":8.3,"nodes":81,"mountMs":26}},"heroui":{"button":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-button","pass":true},{"name":"keyboard-activate","pass":true}],"interactMs":1.9,"heapMB":9.24,"nodes":75,"mountMs":66},"dialog":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"aria-modal","pass":true},{"name":"focus-moves-in","pass":true},{"name":"esc-closes","pass":true},{"name":"focus-returns","pass":false}],"interactMs":25.7,"heapMB":9.29,"nodes":74,"mountMs":60},"select":{"axe":1,"axeRules":["color-contrast"],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"expands","pass":false},{"name":"role-option","pass":false},{"name":"aria-expanded","pass":false}],"interactMs":5.3,"heapMB":9.52,"nodes":165,"mountMs":63},"menu":{"axe":0,"axeRules":[],"axeOpen":1,"axeOpenRules":["color-contrast"],"checks":[{"name":"role-menu","pass":true},{"name":"menuitems","pass":true},{"name":"esc-closes","pass":true}],"interactMs":26,"heapMB":9.71,"nodes":78,"mountMs":63},"tabs":{"axe":1,"axeRules":["color-contrast"],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-tab","pass":true},{"name":"aria-selected","pass":true},{"name":"arrow-keys","pass":true}],"interactMs":5.8,"heapMB":11.4,"nodes":144,"mountMs":69},"checkbox":{"axe":0,"axeRules":[],"axeOpen":0,"axeOpenRules":[],"checks":[{"name":"role-checkbox","pass":true},{"name":"role-switch","pass":true}],"interactMs":0,"heapMB":11.3,"nodes":126,"mountMs":65}}},"hydration":[{"lib":"mantine","serverHtmlGzKB":3.9,"serverHtmlRawKB":14.4,"ssrSections":6,"clientJsGzKB":239.8,"clientJsRawKB":845.5,"hydrateMs":72},{"lib":"react-aria","serverHtmlGzKB":2.6,"serverHtmlRawKB":8.7,"ssrSections":6,"clientJsGzKB":151.8,"clientJsRawKB":512.1,"hydrateMs":64},{"lib":"shadcn","serverHtmlGzKB":3.8,"serverHtmlRawKB":19.9,"ssrSections":6,"clientJsGzKB":137,"clientJsRawKB":459.8,"hydrateMs":53}]};
+const root=document.documentElement;
+const {scorecard:SC, arch:ARCH, scenarios:SCEN, detail:DET}=DATA;
+document.getElementById('hn').textContent=SC.length;
+
+// tools strip
+document.getElementById('tools').innerHTML=[
+ ['axe-core','WCAG 2.1 AA · closed + opened overlays'],['equal-access','2nd a11y engine · live'],
+ ['Lighthouse','a11y + perf + CWV'],['CDP','heap · scripting · interaction'],
+ ['esbuild','per-component gzip'],['Playwright','keyboard · focus · ARIA'],['Next.js','RSC hydration subset'],
+].map(([a,b])=>`<span class="tool"><b>${a}</b> · ${b}</span>`).join('');
+
+const max=(k)=>Math.max(...SC.map(r=>+r[k]||0))||1;
+const bar=(v,mx,hue,inv)=>{const pct=Math.round(100*(v||0)/mx);return `<div class="barcell"><div class="bar"><i style="width:${pct}%;background:${hue}"></i></div><span class="num">${v==null?'—':v}</span></div>`;};
+const a11yHue='var(--bad)', okHue='var(--ok)', accHue='var(--accent)';
+
+let sortK='behaviourPct', sortDir=-1;
+const scoreBadge=(v)=>v==null?'<span class="num">—</span>':`<span class="v-badge"><span class="dot ${v>=90?'g':v>=70?'w':'r'}"></span>${v}</span>`;
+const COLS=[
+ {k:'lib',label:'App'},
+ {k:'behaviourPct',label:'Behaviour',sub:'kbd/focus/ARIA %'},
+ {k:'a11y',label:'axe',sub:'closed+open'},
+ {k:'eaViol',label:'equal-access',sub:'2nd engine'},
+ {k:'lhA11y',label:'LH a11y',sub:'score'},
+ {k:'lhPerf',label:'LH perf',sub:'score'},
+ {k:'buttonGzKB',label:'Button gz',sub:'1 comp KB'},
+ {k:'bundleKB',label:'Kitchen-sink',sub:'JS+CSS gz KB'},
+ {k:'lcpMs',label:'LCP',sub:'ms'},
+ {k:'tbtMs',label:'TBT',sub:'ms'},
+ {k:'interactMs',label:'Interact',sub:'script ms'},
+ {k:'mountMs',label:'Mount',sub:'ms'},
+];
+function rowsWithDerived(){return SC.map(r=>({...r,a11y:(r.axeClosed||0)+(r.axeOpen||0),bundleKB:+((r.ksJsGzKB||0)+(r.ksCssGzKB||0)).toFixed(1)}));}
+function renderSC(){
+ const rows=rowsWithDerived();
+ rows.sort((a,b)=>{let x=a[sortK],y=b[sortK];if(sortK==='lib')return String(x).localeCompare(String(y))*sortDir;return ((+x||0)-(+y||0))*sortDir;});
+ const mB=Math.max(...rows.map(r=>r.bundleKB))||1,mBtn=max('buttonGzKB'),mI=max('interactMs');
+ let h='<thead><tr>'+COLS.map(c=>`<th data-k="${c.k}">${c.label}${c.sub?`<div class="h">${c.sub}</div>`:''}</th>`).join('')+'</tr></thead><tbody>';
+ for(const r of rows){
+   const a11yBadge=`<span class="v-badge"><span class="dot ${r.a11y===0?'g':(r.seriousPlus>0?'r':'w')}"></span>${r.a11y}${r.axeOpen?` <span style="color:var(--fg-subtle)">(${r.axeClosed}+${r.axeOpen})</span>`:''}</span>`;
+   h+=`<tr>
+     <td class="lib">${r.lib}<span class="a">${ARCH[r.lib]||''}</span></td>
+     <td>${bar(r.behaviourPct,100,r.behaviourPct>=94?okHue:(r.behaviourPct>=85?'var(--warn)':a11yHue))}</td>
+     <td>${a11yBadge}</td>
+     <td><span class="num">${r.eaViol??'—'}</span></td>
+     <td>${scoreBadge(r.lhA11y)}</td>
+     <td>${scoreBadge(r.lhPerf)}</td>
+     <td>${bar(r.buttonGzKB,mBtn,accHue)}</td>
+     <td>${bar(r.bundleKB,mB,accHue)}</td>
+     <td><span class="num">${r.lcpMs??'—'}</span></td>
+     <td><span class="num">${r.tbtMs??'—'}</span></td>
+     <td>${bar(r.interactMs,mI,accHue)}</td>
+     <td><span class="num">${r.mountMs??'—'}</span></td>
+   </tr>`;
+ }
+ h+='</tbody>';
+ document.getElementById('sc').innerHTML=h;
+ document.querySelectorAll('#sc th').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=(k==='lib'||k==='eaViol'||k==='a11y'||k==='lcpMs'||k==='tbtMs'||k==='interactMs'||k==='mountMs'||k==='buttonGzKB'||k==='bundleKB')?1:-1;}renderSC();});
+}
+renderSC();
+
+// hydration (Next.js RSC subset)
+if (DATA.hydration && DATA.hydration.length){
+ const H=[...DATA.hydration].sort((a,b)=>a.clientJsGzKB-b.clientJsGzKB);
+ const mJ=Math.max(...H.map(x=>x.clientJsGzKB))||1;
+ let hh='<div class="scroll"><table class="sc"><thead><tr><th>App · Next.js SSR</th><th>SSR HTML<div class="h">gz KB</div></th><th>Sections SSR&#39;d</th><th>Client JS<div class="h">gz KB · to hydrate</div></th><th>Hydrate<div class="h">ms</div></th></tr></thead><tbody>';
+ for(const x of H){ hh+=`<tr><td class="lib">${x.lib}<span class="a">${ARCH[x.lib]||''}</span></td><td><span class="num">${x.serverHtmlGzKB}</span></td><td><span class="v-badge"><span class="dot ${x.ssrSections>=6?'g':'w'}"></span>${x.ssrSections}/6</span></td><td>${bar(x.clientJsGzKB,mJ,accHue)}</td><td><span class="num">${x.hydrateMs??'—'}</span></td></tr>`; }
+ hh+='</tbody></table></div>';
+ document.getElementById('hydration').innerHTML='<h2 class="sec">RSC / hydration — Next.js app-router subset</h2><p style="color:var(--fg-muted);font-size:13.5px;margin:-4px 0 12px;max-width:82ch">The same kitchen sink server-rendered in Next.js. All 6 scenarios render server-side (tiny SSR HTML); the real cost is the client JS shipped to hydrate, then hydration time.</p>'+hh;
+}
+
+// detail
+function chk(c){return `<span class="chk ${c.pass?'p':'f'}">${c.name} ${c.pass?'✓':'✗'}</span>`;}
+let dh='';
+for(const r of SC){
+ const d=DET[r.lib];
+ dh+=`<div class="libcard"><div class="hd"><h3>${r.lib}</h3><span class="arch">${ARCH[r.lib]||''}</span><span class="sum">behaviour ${r.behaviour} · axe ${r.axeClosed}+${r.axeOpen} · Button ${r.buttonGzKB}KB gz</span></div>`;
+ for(const s of SCEN){
+   const sc=d[s.id]; if(!sc)continue;
+   const axeClosed=`<span class="ln"><span class="dot ${sc.axe===0?'g':'r'}"></span>closed ${sc.axe}${sc.axeRules.length?` <span class="rule">${sc.axeRules.join(', ')}</span>`:''}</span>`;
+   const hasOverlay=['dialog','select','menu'].includes(s.id);
+   const axeOpen=hasOverlay?`<span class="ln"><span class="dot ${sc.axeOpen===0?'g':'r'}"></span>open ${sc.axeOpen}${sc.axeOpenRules.length?` <span class="rule">${sc.axeOpenRules.join(', ')}</span>`:''}</span>`:'';
+   dh+=`<div class="srow">
+     <div class="name">${s.title}</div>
+     <div class="axe">${axeClosed}${axeOpen}</div>
+     <div class="checks">${sc.checks.map(chk).join('')||'<span class="chk">—</span>'}</div>
+     <div class="perf">${sc.interactMs!=null?sc.interactMs+'ms int':''}${sc.heapMB!=null?' · '+sc.heapMB+'MB':''}${sc.nodes!=null?' · '+sc.nodes+' nodes':''}</div>
+   </div>`;
+ }
+ dh+='</div>';
+}
+document.getElementById('detail').innerHTML=dh;
+
+document.getElementById('limits').innerHTML=`<b>Methodology &amp; honest limits.</b> Three a11y engines cross-validate: axe-core (WCAG 2.1 A/AA, on the component <em>closed</em> and again on the <em>opened</em> overlay), IBM equal-access, and Lighthouse — all run against the live page via a preview server, so CSS/contrast is real. Behaviour = scripted keyboard/focus/ARIA assertions. Performance = Lighthouse (perf + LCP/TBT) and CDP (heap, interaction scripting) — synthetic lab numbers, not field data. Bundle = a real esbuild tree-shake of one component with React externalized. Hydration = a Next.js app-router build of the same kitchen sink (SSR HTML gz, client JS gz, hydration ms).
+ <ul>
+  <li><b>The three a11y engines use different rulesets and disagree by design</b> — equal-access counts more "violations" than axe (it flags things like landmark/region structure), which is why even the baselines show 6–8. Use the spread as cross-validation, not a single truth.</li>
+  <li>Automated a11y catches a portion of WCAG; the behavioural assertions close more, but true screen-reader/subjective testing is not automated.</li>
+  <li>Bundle numbers are not apples-to-apples across headless vs. styled (headless ships behaviour + your CSS; styled kits ship a theme). Copy-paste (shadcn) and baselines have no single-component npm import (—).</li>
+  <li>Some ✗ are real library behaviours (e.g. MUI <code>Switch</code> not exposed as <code>role=switch</code>); others are library-specific interaction quirks (HeroUI's <code>select</code> didn't open under automation).</li>
+  <li>Hydration covers a 3-library subset that SSRs cleanly (Tailwind / zero-runtime / headless); runtime-CSS-in-JS kits (MUI/Chakra/Ant) need SSR style registries — not yet added.</li>
+ </ul>`;
+
+(function(){const b=document.getElementById('themeBtn');function sys(){return matchMedia('(prefers-color-scheme:dark)').matches;}function cur(){return root.getAttribute('data-theme')||(sys()?'dark':'light');}b.textContent=cur()==='dark'?'☾ Dark':'☀ Light';b.onclick=()=>{const n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);b.textContent=n==='dark'?'☾ Dark':'☀ Light';};})();
+</script>
