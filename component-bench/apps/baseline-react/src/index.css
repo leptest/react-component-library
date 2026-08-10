@@ -1,0 +1,65 @@
+/* Minimal styling so the hand-rolled baseline components are visible with adequate
+   contrast — keeps the a11y/color-contrast comparison fair vs. the styled kits. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; }
+
+.bench-btn {
+  font: inherit; font-weight: 600; color: #ffffff; background: #1f5fd0;
+  border: 1px solid #1a52b8; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+.bench-btn:hover { background: #1a52b8; }
+.bench-btn:focus-visible { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+
+.bench-label { display: block; font-weight: 600; margin-bottom: 4px; color: #111827; }
+
+/* Combobox / select */
+.bench-combobox {
+  font: inherit; color: #111827; background: #ffffff; border: 1px solid #9ca3af;
+  border-radius: 8px; padding: 8px 14px; min-width: 220px; text-align: left; cursor: pointer;
+}
+.bench-listbox, .bench-menu {
+  list-style: none; margin: 4px 0 0; padding: 6px; background: #ffffff; color: #111827;
+  border: 1px solid #d1d5db; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+  max-height: 260px; overflow: auto; min-width: 220px;
+}
+.bench-option, .bench-menuitem {
+  padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #111827;
+}
+.bench-option[aria-selected="true"] { font-weight: 700; background: #e5edfb; }
+.bench-option:hover, .bench-option[data-active="true"],
+.bench-menuitem:hover, .bench-menuitem[data-active="true"] { background: #e5edfb; }
+
+/* Dialog */
+.bench-overlay { position: fixed; inset: 0; background: rgba(17,24,39,.45); display: grid; place-items: center; }
+.bench-dialog {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 22px; min-width: 320px;
+}
+.bench-dialog h2 { margin: 0 0 8px; font-size: 18px; }
+
+/* Tabs */
+.bench-tablist { display: flex; gap: 4px; border-bottom: 2px solid #e5e7eb; }
+.bench-tab {
+  font: inherit; font-weight: 600; color: #4b5563; cursor: pointer; padding: 8px 14px;
+  background: none; border: none; border-bottom: 2px solid transparent;
+}
+.bench-tab[aria-selected="true"] { color: #1f5fd0; border-bottom-color: #1f5fd0; }
+.bench-tab:focus-visible { outline: 2px solid #1f5fd0; outline-offset: -2px; }
+.bench-tabpanel { padding: 12px 0; color: #111827; }
+
+/* Checkbox & switch */
+.bench-check { display: inline-flex; align-items: center; gap: 8px; color: #111827; cursor: pointer; }
+.bench-switch {
+  font: inherit; display: inline-flex; align-items: center; gap: 8px; color: #111827;
+  background: none; border: none; cursor: pointer; padding: 0;
+}
+.bench-switch .indicator {
+  width: 38px; height: 22px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background .15s;
+}
+.bench-switch .indicator::before {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; transition: transform .15s;
+}
+.bench-switch[aria-checked="true"] .indicator { background: #1f5fd0; }
+.bench-switch[aria-checked="true"] .indicator::before { transform: translateX(16px); }
+.bench-switch:focus-visible { outline: 2px solid #1f5fd0; outline-offset: 2px; }

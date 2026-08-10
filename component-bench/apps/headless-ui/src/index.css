@@ -1,0 +1,94 @@
+/* Minimal styling so the headless @headlessui/react components are visible with adequate
+   contrast — keeps the a11y/color-contrast comparison fair vs. the styled kits. Selectors
+   key off the data-* state attributes Headless UI emits (data-checked, data-selected,
+   data-active, data-focus, data-open). Popups use `anchor`, so they portal to <body>;
+   their class selectors are global on purpose. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; }
+
+.btn {
+  font: inherit; font-weight: 600; color: #ffffff; background: #1f5fd0;
+  border: 1px solid #1a52b8; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+.btn[data-hover] { background: #1a52b8; }
+.btn[data-active] { background: #164399; }
+.btn[data-focus] { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+.btn.btn-secondary { color: #111827; background: #ffffff; border-color: #9ca3af; }
+.btn.btn-secondary[data-hover] { background: #f3f4f6; }
+
+/* Dialog */
+.dialog-root { position: relative; z-index: 50; }
+.dialog-overlay { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.45); }
+.dialog-wrap { position: fixed; inset: 0; display: grid; place-items: center; padding: 16px; }
+.dialog-panel {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); padding: 22px; min-width: 320px; max-width: 440px;
+}
+.dialog-title { margin: 0 0 8px; font-size: 18px; font-weight: 700; }
+.dialog-desc { margin: 0 0 16px; color: #374151; }
+.dialog-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+/* Select (Listbox) */
+.select-trigger {
+  font: inherit; display: inline-flex; align-items: center; justify-content: space-between;
+  gap: 8px; min-width: 220px; text-align: left; color: #111827; background: #ffffff;
+  border: 1px solid #9ca3af; border-radius: 8px; padding: 8px 12px; cursor: pointer;
+}
+.select-trigger[data-focus] { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+.select-icon { color: #6b7280; }
+.select-options {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); padding: 6px; min-width: 220px;
+  max-height: 260px; overflow: auto; outline: none;
+}
+.select-option { padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #111827; }
+.select-option[data-focus] { background: #e5edfb; }
+.select-option[data-selected] { font-weight: 700; }
+
+/* Menu */
+.menu-items {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18); padding: 6px; min-width: 200px;
+  max-height: 260px; overflow: auto; outline: none;
+}
+.menu-item {
+  font: inherit; display: block; width: 100%; text-align: left; box-sizing: border-box;
+  padding: 8px 12px; border: none; border-radius: 6px; background: transparent;
+  cursor: pointer; color: #111827;
+}
+.menu-item[data-focus] { background: #e5edfb; }
+
+/* Tabs */
+.tabs { display: flex; flex-direction: column; gap: 10px; }
+.tab-list { display: flex; gap: 4px; border-bottom: 2px solid #e5e7eb; }
+.tab {
+  font: inherit; font-weight: 600; color: #4b5563; cursor: pointer; padding: 8px 14px;
+  border: none; background: transparent; border-bottom: 2px solid transparent;
+}
+.tab[data-selected] { color: #1f5fd0; border-bottom-color: #1f5fd0; }
+.tab[data-focus] { outline: 2px solid #1f5fd0; outline-offset: -2px; }
+.tab-panel { color: #111827; }
+
+/* Checkbox & Switch */
+.control-stack { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.control-row { display: inline-flex; align-items: center; gap: 8px; color: #111827; }
+.checkbox {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border: 2px solid #6b7280; border-radius: 4px; background: #ffffff; cursor: pointer; color: #ffffff;
+}
+.checkbox[data-checked] { background: #1f5fd0; border-color: #1f5fd0; }
+.checkbox[data-focus] { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+.checkbox-check { width: 14px; height: 14px; opacity: 0; }
+.checkbox[data-checked] .checkbox-check { opacity: 1; }
+.switch {
+  display: inline-flex; align-items: center; width: 40px; height: 22px; padding: 0;
+  border: none; border-radius: 999px; background: #cbd5e1; cursor: pointer; position: relative;
+  transition: background 0.15s;
+}
+.switch[data-checked] { background: #1f5fd0; }
+.switch[data-focus] { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+.switch-thumb {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #ffffff; transition: transform 0.15s;
+}
+.switch[data-checked] .switch-thumb { transform: translateX(18px); }

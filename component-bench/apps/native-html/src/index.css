@@ -1,0 +1,69 @@
+/* Minimal styling so the native elements are visible with adequate contrast —
+   keeps the a11y/color-contrast comparison fair vs. the styled kits. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; }
+
+.nh-button {
+  font: inherit; font-weight: 600; color: #ffffff; background: #1f5fd0;
+  border: 1px solid #1a52b8; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+.nh-button:hover { background: #1a52b8; }
+.nh-button:active { background: #164399; }
+.nh-button:focus-visible { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+
+.nh-label { display: block; font-weight: 600; margin-bottom: 4px; color: #111827; }
+
+.nh-select {
+  font: inherit; color: #111827; background: #ffffff; border: 1px solid #9ca3af;
+  border-radius: 8px; padding: 8px 12px; min-width: 220px;
+}
+.nh-select:focus-visible { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+
+.nh-dialog {
+  color: #111827; background: #ffffff; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 22px; min-width: 320px; max-width: 90vw;
+}
+.nh-dialog::backdrop { background: rgba(17,24,39,.45); }
+.nh-dialog-title { margin: 0 0 8px; font-size: 18px; }
+.nh-dialog p { margin: 0 0 16px; color: #111827; }
+
+.nh-menu-wrap { position: relative; display: inline-block; }
+.nh-menu {
+  position: absolute; top: calc(100% + 4px); left: 0; z-index: 10;
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 6px; min-width: 200px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.nh-menuitem {
+  font: inherit; text-align: left; color: #111827; background: transparent;
+  border: none; border-radius: 6px; padding: 8px 12px; cursor: pointer;
+}
+.nh-menuitem:hover, .nh-menuitem:focus-visible { background: #e5edfb; outline: none; }
+
+.nh-tabs { display: flex; flex-direction: column; gap: 10px; }
+.nh-tablist { display: flex; gap: 4px; border-bottom: 2px solid #e5e7eb; }
+.nh-tab {
+  font: inherit; font-weight: 600; color: #4b5563; background: transparent;
+  border: none; border-bottom: 2px solid transparent; padding: 8px 14px; cursor: pointer;
+}
+.nh-tab[aria-selected="true"] { color: #1f5fd0; border-bottom-color: #1f5fd0; }
+.nh-tab:focus-visible { outline: 2px solid #1f5fd0; outline-offset: -2px; }
+.nh-tabpanel { color: #111827; padding: 4px 2px; }
+
+.nh-check-wrap { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.nh-checkbox { display: inline-flex; align-items: center; gap: 8px; color: #111827; cursor: pointer; }
+.nh-switch {
+  display: inline-flex; align-items: center; gap: 8px; color: #111827; cursor: pointer;
+  font: inherit; background: transparent; border: none; padding: 0;
+}
+.nh-switch-track {
+  width: 38px; height: 22px; border-radius: 999px; background: #cbd5e1;
+  position: relative; transition: background .15s; flex: none;
+}
+.nh-switch-track::before {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; transition: transform .15s;
+}
+.nh-switch[aria-checked="true"] .nh-switch-track { background: #1f5fd0; }
+.nh-switch[aria-checked="true"] .nh-switch-track::before { transform: translateX(16px); }
+.nh-switch:focus-visible { outline: 2px solid #1f5fd0; outline-offset: 2px; border-radius: 4px; }
