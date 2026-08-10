@@ -1,0 +1,67 @@
+/* Minimal styling so the headless Ariakit components are visible with adequate
+   contrast — keeps the a11y/color-contrast comparison fair vs. the styled kits.
+   Ariakit ships no CSS; we target the ARIA roles and state data-attributes it
+   applies to native elements. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; }
+
+.ak-button {
+  font: inherit; font-weight: 600; color: #ffffff; background: #1f5fd0;
+  border: 1px solid #1a52b8; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+.ak-button:hover { background: #1a52b8; }
+.ak-button[data-active] { background: #164399; }
+.ak-button[data-focus-visible] { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+
+.ak-button-secondary { background: #ffffff; color: #111827; border-color: #9ca3af; }
+.ak-button-secondary:hover { background: #f3f4f6; }
+
+/* Select trigger looks like a form control */
+.ak-select {
+  font: inherit; color: #111827; background: #ffffff; border: 1px solid #9ca3af;
+  border-radius: 8px; padding: 8px 12px; min-width: 220px; text-align: left; cursor: pointer;
+}
+.ak-select[data-focus-visible] { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+
+/* Popups: dialog, listbox (select), menu */
+[role='dialog'], [role='listbox'], [role='menu'] {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+[role='dialog'] { padding: 22px; min-width: 320px; }
+[role='listbox'], [role='menu'] { padding: 6px; max-height: 260px; overflow: auto; outline: none; }
+
+[data-backdrop] { background: rgba(17, 24, 39, 0.45); }
+
+[role='option'], [role='menuitem'] {
+  padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #111827;
+}
+[role='option'][data-active-item], [role='menuitem'][data-active-item] { background: #e5edfb; }
+[role='option'][aria-selected='true'] { font-weight: 700; }
+
+/* Tabs */
+[role='tablist'] { display: flex; gap: 4px; border-bottom: 2px solid #e5e7eb; margin-bottom: 10px; }
+[role='tab'] {
+  font: inherit; font-weight: 600; color: #4b5563; cursor: pointer; padding: 8px 14px;
+  background: transparent; border: none; border-bottom: 2px solid transparent;
+}
+[role='tab'][aria-selected='true'] { color: #1f5fd0; border-bottom-color: #1f5fd0; }
+[role='tab'][data-focus-visible] { outline: 2px solid #1f5fd0; outline-offset: -2px; }
+
+/* Checkbox & Switch */
+.ak-field { display: inline-flex; align-items: center; gap: 8px; color: #111827; cursor: pointer; }
+.ak-checkbox { width: 18px; height: 18px; accent-color: #1f5fd0; }
+.ak-switch {
+  width: 38px; height: 22px; padding: 0; border: none; border-radius: 999px;
+  background: #cbd5e1; position: relative; cursor: pointer; transition: background 0.15s;
+}
+.ak-switch::before {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px;
+  border-radius: 50%; background: #fff; transition: transform 0.15s;
+}
+.ak-switch[aria-checked='true'] { background: #1f5fd0; }
+.ak-switch[aria-checked='true']::before { transform: translateX(16px); }
+
+.ak-heading { margin: 0 0 8px; font-size: 18px; }
+.ak-stack { display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.ak-dialog-actions { display: flex; gap: 10px; margin-top: 16px; }

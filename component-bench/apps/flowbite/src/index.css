@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+/* Tailwind v4 must scan Flowbite React's compiled JS so the utility classes its
+   components reference are generated. Path is relative to this file
+   (apps/flowbite/src/index.css → apps/flowbite/node_modules/...). */
+@source "../node_modules/flowbite-react/**/*.js";
+
+/* Base contrast for plain text / the native styled <select> — Flowbite's own
+   components carry their colors, this just keeps loose text dark-on-light. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; }

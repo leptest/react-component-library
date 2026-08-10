@@ -1,0 +1,27 @@
+{
+  "name": "component-bench",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Controlled kitchen-sink apps per React component library + automated a11y/perf audit harness.",
+  "scripts": {
+    "build": "pnpm --filter \"./apps/**\" build",
+    "measure": "node scripts/measure.mjs",
+    "components": "node scripts/measure-components.mjs",
+    "audit": "node scripts/audit-all.mjs",
+    "external": "node scripts/external-audits.mjs",
+    "hydration": "node scripts/measure-hydration.mjs",
+    "aggregate": "node scripts/aggregate.mjs",
+    "dashboard": "node scripts/gen-dashboard.mjs",
+    "bench": "pnpm build && pnpm measure && pnpm components && pnpm run audit && pnpm aggregate && pnpm dashboard",
+    "bench:full": "pnpm bench && pnpm external && pnpm hydration && pnpm aggregate && pnpm dashboard"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@axe-core/playwright": "^4.10.1",
+    "accessibility-checker": "^3.1.66",
+    "esbuild": "^0.25.0",
+    "lighthouse": "^12.2.1",
+    "chrome-launcher": "^1.1.2"
+  }
+}

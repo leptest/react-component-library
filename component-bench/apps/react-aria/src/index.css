@@ -1,0 +1,44 @@
+/* Minimal styling so the headless React Aria components are visible with adequate
+   contrast — keeps the a11y/color-contrast comparison fair vs. the styled kits. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; }
+
+.react-aria-Button {
+  font: inherit; font-weight: 600; color: #ffffff; background: #1f5fd0;
+  border: 1px solid #1a52b8; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+.react-aria-Button[data-hovered] { background: #1a52b8; }
+.react-aria-Button[data-pressed] { background: #164399; }
+.react-aria-Button[data-focus-visible] { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+
+.react-aria-Label { display: block; font-weight: 600; margin-bottom: 4px; color: #111827; }
+
+.react-aria-Select .react-aria-Button { background: #ffffff; color: #111827; border-color: #9ca3af; min-width: 220px; text-align: left; }
+
+.react-aria-Popover, .react-aria-Modal {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 6px;
+}
+.react-aria-Modal { padding: 22px; min-width: 320px; }
+.react-aria-ModalOverlay { position: fixed; inset: 0; background: rgba(17,24,39,.45); display: grid; place-items: center; }
+
+.react-aria-ListBox, .react-aria-Menu { outline: none; max-height: 260px; overflow: auto; }
+.react-aria-ListBoxItem, .react-aria-MenuItem { padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #111827; }
+.react-aria-ListBoxItem[data-focused], .react-aria-MenuItem[data-focused] { background: #e5edfb; }
+.react-aria-ListBoxItem[data-selected] { font-weight: 700; }
+
+.react-aria-Tabs { display: flex; flex-direction: column; gap: 10px; }
+.react-aria-TabList { display: flex; gap: 4px; border-bottom: 2px solid #e5e7eb; }
+.react-aria-Tab { padding: 8px 14px; font-weight: 600; color: #4b5563; cursor: pointer; border-bottom: 2px solid transparent; }
+.react-aria-Tab[data-selected] { color: #1f5fd0; border-bottom-color: #1f5fd0; }
+.react-aria-Tab[data-focus-visible] { outline: 2px solid #1f5fd0; outline-offset: -2px; }
+
+.react-aria-Checkbox, .react-aria-Switch { display: inline-flex; align-items: center; gap: 8px; color: #111827; cursor: pointer; }
+.react-aria-Checkbox .box { width: 18px; height: 18px; border: 2px solid #6b7280; border-radius: 4px; }
+.react-aria-Checkbox[data-selected] .box { background: #1f5fd0; border-color: #1f5fd0; }
+.react-aria-Switch .indicator { width: 38px; height: 22px; border-radius: 999px; background: #cbd5e1; position: relative; transition: background .15s; }
+.react-aria-Switch .indicator::before { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.react-aria-Switch[data-selected] .indicator { background: #1f5fd0; }
+.react-aria-Switch[data-selected] .indicator::before { transform: translateX(16px); }
+
+.react-aria-Heading { margin: 0 0 8px; font-size: 18px; }

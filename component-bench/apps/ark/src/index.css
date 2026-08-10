@@ -1,0 +1,86 @@
+/* Minimal styling so the headless (unstyled) Ark UI components are visible with adequate
+   contrast — keeps the a11y/color-contrast comparison fair vs. the styled kits.
+   Ark emits data-scope / data-part / data-state attributes we can target directly. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; margin: 0; }
+h1, h2, h3 { color: #111827; margin: 0 0 12px; }
+
+/* Buttons (plain .btn + dialog/menu triggers). */
+.btn {
+  font: inherit; font-weight: 600; color: #ffffff; background: #1f5fd0;
+  border: 1px solid #1a52b8; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+}
+.btn:hover { background: #1a52b8; }
+.btn:focus-visible { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+
+/* Select trigger reads as a light control with dark text. */
+[data-scope="select"][data-part="trigger"] {
+  font: inherit; font-weight: 600; color: #111827; background: #ffffff;
+  border: 1px solid #6b7280; border-radius: 8px; padding: 8px 14px; cursor: pointer;
+  min-width: 220px; display: inline-flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+[data-scope="select"][data-part="trigger"]:focus-visible { outline: 2px solid #1f5fd0; outline-offset: 2px; }
+[data-scope="select"][data-part="label"] { display: block; font-weight: 600; margin-bottom: 4px; color: #111827; }
+[data-scope="select"][data-part="value-text"] { color: #111827; }
+
+/* Dialog: Ark does not position the dialog for you — make it a centered overlay. */
+[data-scope="dialog"][data-part="backdrop"] { position: fixed; inset: 0; background: rgba(17,24,39,.45); }
+[data-scope="dialog"][data-part="positioner"] { position: fixed; inset: 0; display: grid; place-items: center; }
+[data-scope="dialog"][data-part="content"] {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 22px; min-width: 320px;
+  display: flex; flex-direction: column; gap: 12px; align-items: flex-start;
+}
+[data-scope="dialog"][data-part="title"] { font-size: 18px; font-weight: 700; }
+[data-scope="dialog"][data-part="description"] { color: #374151; }
+
+/* Menu + Select popovers. */
+[data-scope="menu"][data-part="content"],
+[data-scope="select"][data-part="content"] {
+  background: #ffffff; color: #111827; border: 1px solid #d1d5db; border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18); padding: 6px; min-width: 220px;
+  max-height: 260px; overflow: auto; z-index: 50;
+}
+[data-scope="menu"][data-part="content"]:focus-visible,
+[data-scope="select"][data-part="content"]:focus-visible { outline: none; }
+[data-scope="menu"][data-part="item"],
+[data-scope="select"][data-part="item"] {
+  padding: 8px 12px; border-radius: 6px; cursor: pointer; color: #111827;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+[data-scope="menu"][data-part="item"][data-highlighted],
+[data-scope="select"][data-part="item"][data-highlighted] { background: #e5edfb; }
+[data-scope="select"][data-part="item"][data-state="checked"] { font-weight: 700; }
+
+/* Tabs. */
+[data-scope="tabs"][data-part="list"] { display: flex; gap: 4px; border-bottom: 2px solid #e5e7eb; }
+[data-scope="tabs"][data-part="trigger"] {
+  font: inherit; font-weight: 600; color: #4b5563; cursor: pointer; padding: 8px 14px;
+  background: transparent; border: none; border-bottom: 2px solid transparent;
+}
+[data-scope="tabs"][data-part="trigger"][data-selected] { color: #1f5fd0; border-bottom-color: #1f5fd0; }
+[data-scope="tabs"][data-part="trigger"]:focus-visible { outline: 2px solid #1f5fd0; outline-offset: -2px; }
+[data-scope="tabs"][data-part="content"] { padding-top: 12px; color: #111827; }
+
+/* Checkbox + Switch. */
+[data-scope="checkbox"][data-part="root"],
+[data-scope="switch"][data-part="root"] {
+  display: inline-flex; align-items: center; gap: 8px; color: #111827; cursor: pointer;
+}
+[data-scope="checkbox"][data-part="control"] {
+  width: 18px; height: 18px; border: 2px solid #6b7280; border-radius: 4px;
+  display: inline-flex; align-items: center; justify-content: center; color: transparent;
+}
+[data-scope="checkbox"][data-part="control"][data-state="checked"] {
+  background: #1f5fd0; border-color: #1f5fd0; color: #ffffff;
+}
+[data-scope="switch"][data-part="control"] {
+  width: 38px; height: 22px; border-radius: 999px; background: #cbd5e1; position: relative;
+  transition: background .15s; flex: none;
+}
+[data-scope="switch"][data-part="control"][data-state="checked"] { background: #1f5fd0; }
+[data-scope="switch"][data-part="thumb"] {
+  position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%;
+  background: #ffffff; transition: transform .15s;
+}
+[data-scope="switch"][data-part="thumb"][data-state="checked"] { transform: translateX(16px); }

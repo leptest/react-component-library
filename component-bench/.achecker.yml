@@ -1,0 +1,12 @@
+# IBM equal-access (accessibility-checker) config — second a11y engine, cross-validates axe.
+ruleArchive: latest
+policies:
+  - WCAG_2_1
+failLevels:
+  - violation
+reportLevels:
+  - violation
+outputFormat:
+  - json
+outputFolder: results/achecker
+outputFilenameTimestamp: false

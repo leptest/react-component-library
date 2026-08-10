@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@plugin "../hero.ts";
+@source "../../../node_modules/.pnpm/@heroui+theme@2.4.26_tailwindcss@4.3.3/node_modules/@heroui/theme/dist/**/*.{js,mjs}";
+
+/* Ensure dark text on a light background so the axe color-contrast comparison is
+   fair for the default (light) HeroUI theme. */
+:root { color-scheme: light; }
+body { font-family: system-ui, sans-serif; color: #111827; background: #ffffff; }

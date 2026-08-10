@@ -1,0 +1,33 @@
+packages:
+  - 'apps/*'
+allowBuilds:
+  esbuild: true
+  # accessibility-checker ships puppeteer/chromedriver; puppeteer approved for equal-access.
+  chromedriver: false
+  puppeteer: true
+  '@heroui/shared-utils': false
+  # Carbon/IBM-Plex/parcel-watcher/core-js postinstalls are fonts/Sass/native-watch/polyfill
+  # builds we don't need — Carbon CSS ships prebuilt at @carbon/styles/css/styles.css.
+  '@carbon/colors': false
+  '@carbon/feature-flags': false
+  '@carbon/grid': false
+  '@carbon/icon-helpers': false
+  '@carbon/icons-react': false
+  '@carbon/layout': false
+  '@carbon/motion': false
+  '@carbon/react': false
+  '@carbon/styles': false
+  '@carbon/themes': false
+  '@carbon/type': false
+  '@carbon/utilities': false
+  '@ibm/plex': false
+  '@ibm/plex-mono': false
+  '@ibm/plex-sans': false
+  '@ibm/plex-sans-arabic': false
+  '@ibm/plex-sans-devanagari': false
+  '@ibm/plex-sans-hebrew': false
+  '@ibm/plex-sans-thai': false
+  '@ibm/plex-sans-thai-looped': false
+  '@ibm/plex-serif': false
+  '@parcel/watcher': false
+  core-js: false
