@@ -12,6 +12,10 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "deps"
+    ignore:
+      # Node majors follow the Active LTS and are moved by hand (.nvmrc, CI, engines, @types/node)
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       security:
         applies-to: security-updates
