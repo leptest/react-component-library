@@ -64,7 +64,7 @@
     "eslint-plugin-n": "^16",
     "eslint-plugin-node": "11.1.0",
     "eslint-plugin-prettier": "5.0.1",
-    "eslint-plugin-promise": "6.1.1",
+    "eslint-plugin-promise": "6.6.0",
     "eslint-plugin-react": "7.33.2",
     "gh-pages": "6.1.0",
     "microbundle-crl": "0.13.11",
