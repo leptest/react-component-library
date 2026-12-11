@@ -8,7 +8,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@ariakit/react": "^0.4.37",
+    "@ariakit/react": "^0.4.44",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },

@@ -17,11 +17,11 @@
     "bench:full": "pnpm bench && pnpm external && pnpm hydration && pnpm aggregate && pnpm dashboard"
   },
   "devDependencies": {
-    "@playwright/test": "^1.49.1",
-    "@axe-core/playwright": "^4.10.1",
+    "@playwright/test": "^1.65.2",
+    "@axe-core/playwright": "^4.14.1",
     "accessibility-checker": "^3.1.66",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.2",
     "lighthouse": "^12.2.1",
-    "chrome-launcher": "^1.1.2"
+    "chrome-launcher": "^1.2.3"
   }
 }
