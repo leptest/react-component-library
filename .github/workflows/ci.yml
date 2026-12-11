@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node-version: [26.x]  # Active LTS only; keep in step with .nvmrc
+        node-version: [22.x, 26.x]  # oldest supported LTS (engines) + Active LTS (.nvmrc)
 
     steps:
       - name: Checkout
