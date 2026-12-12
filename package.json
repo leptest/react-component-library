@@ -48,22 +48,22 @@
     "deploy": "gh-pages -d example/build"
   },
   "peerDependencies": {
-    "react": "18.2.0",
-    "react-dom": "18.2.0"
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@types/node": "^26.6.12",
-    "@types/react": "18.3.32",
-    "@types/react-dom": "18.3.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "eslint": "10.17.0",
     "gh-pages": "6.3.0",
     "jsdom": "31.2.0",
     "prettier": "3.10.2",
-    "react": "18.2.0",
-    "react-dom": "18.2.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "tsdown": "0.23.10",
     "typescript": "6.0.3",
     "typescript-eslint": "8.75.0",
