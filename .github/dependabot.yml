@@ -3,10 +3,10 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directories:
-      - "/"
-      - "/example"
-      - "/component-bench"
+    # Keep the library and its own demo updated. Alert rules live in GitHub settings.
+    directory: "/"
+    exclude-paths:
+      - "component-bench/**"
     schedule:
       interval: weekly
     open-pull-requests-limit: 5

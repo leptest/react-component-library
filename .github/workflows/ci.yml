@@ -31,5 +31,5 @@ jobs:
       - name: Unit tests
         run: yarn test:unit
 
-      - name: Build
-        run: yarn build
+      - name: Build library and example
+        run: yarn test:build

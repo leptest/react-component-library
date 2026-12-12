@@ -1,14 +1,11 @@
-import React from 'react'
-
 import { MagicButton, SpecialPanel } from '@leptest/rcl'
-import '@leptest/rcl/dist/index.css'
 
-const App = () => {
-  return <div>
-      <h1>My Example Demo Project</h1>
-      <SpecialPanel text="Create React Library Example 😄" />
-      <MagicButton text="Magic Button Text" />
+const App = () => (
+  <div>
+    <h1>My Example Demo Project</h1>
+    <SpecialPanel text='Create React Library Example 😄' />
+    <MagicButton type='text/html'>Magic Button Text</MagicButton>
   </div>
-}
+)
 
 export default App
