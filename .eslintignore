@@ -1,7 +1,0 @@
-build/
-dist/
-node_modules/
-.snapshots/
-*.min.js
-# Separate pnpm workspace (benchmark harness) with its own formatting; not part of the library
-component-bench/

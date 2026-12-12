@@ -1,5 +1,5 @@
-import React, { ReactNode } from 'react'
-import styled, { ThemeProvider, css } from 'styled-components'
+import type { ReactNode } from 'react'
+import { styled, ThemeProvider, css } from 'styled-components'
 
 interface MagicButtonProps {
   type: string

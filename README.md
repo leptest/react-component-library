@@ -2,7 +2,7 @@
 
 > Made with create-react-library
 
-[![NPM](https://img.shields.io/npm/v/@leptest/rcl.svg)](https://www.npmjs.com/package/@leptest/rcl) [![JavaScript Style Guide](https://img.shields.io/badge/code_style-standard-brightgreen.svg)](https://standardjs.com)
+[![NPM](https://img.shields.io/npm/v/@leptest/rcl.svg)](https://www.npmjs.com/package/@leptest/rcl)
 
 ## Install
 
@@ -13,17 +13,27 @@ npm install --save @leptest/rcl
 ## Usage
 
 ```tsx
-import React, { Component } from 'react'
+import { MagicButton, SpecialPanel } from '@leptest/rcl'
 
-import MyComponent from '@leptest/rcl'
-import '@leptest/rcl/dist/index.css'
-
-class Example extends Component {
-  render() {
-    return <MyComponent />
-  }
+function Example() {
+  return (
+    <>
+      <SpecialPanel text='Welcome' />
+      <MagicButton type='text/html'>Open</MagicButton>
+    </>
+  )
 }
 ```
+
+## Development
+
+Use the Node version in `.nvmrc` and Yarn Classic. Run these commands from the
+repository root.
+
+- `yarn install --frozen-lockfile` installs the library and demo dependencies.
+- `yarn test` runs linting, rendering tests, type checks and both production builds.
+- `yarn example` builds the library and serves the [demo](example/README.md).
+- `yarn start` watches the library source and rebuilds the package.
 
 ## License
 

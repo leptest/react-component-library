@@ -1,5 +1,9 @@
-This example was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# Component library demo
 
-It is linked to the @leptest/rcl package in the parent directory for development purposes.
+Run `yarn install --frozen-lockfile` and `yarn example` from the repository root.
+The demo imports the built library through its package exports and shares the
+root dependencies and lockfile. Run `yarn start` in a second terminal to
+rebuild the library as you edit its source.
 
-You can run `yarn install` and then `yarn start` to test your package.
+Run `yarn test:build` to type-check and build both projects. The static demo
+is written to `example/build/`.
