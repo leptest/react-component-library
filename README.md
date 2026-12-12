@@ -6,6 +6,8 @@
 
 ## Install
 
+Use matching versions of React and React DOM (18.2 or later in the 18.x series, or 19.x).
+
 ```bash
 npm install --save @leptest/rcl
 ```
